@@ -1,0 +1,196 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "POD",
+  "scopeName": "text.html.pod",
+  "patterns": [
+    {
+      "include": "#pod-block"
+    },
+    {
+      "include": "#perl-code"
+    }
+  ],
+  "repository": {
+    "pod-block": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.pod",
+          "begin": "^=pod\\b",
+          "end": "^=cut\\b",
+          "patterns": [
+            {
+              "include": "#pod-commands"
+            },
+            {
+              "include": "#pod-inline"
+            },
+            {
+              "include": "#pod-verbatim"
+            }
+          ]
+        },
+        {
+          "include": "#pod-commands"
+        },
+        {
+          "include": "#pod-inline"
+        },
+        {
+          "include": "#pod-verbatim"
+        }
+      ]
+    },
+    "pod-commands": {
+      "patterns": [
+        {
+          "name": "markup.heading.1.pod",
+          "match": "^(=head1)\\s+(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.pod"
+            },
+            "2": {
+              "name": "entity.name.section.pod"
+            }
+          }
+        },
+        {
+          "name": "markup.heading.2.pod",
+          "match": "^(=head2)\\s+(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.pod"
+            },
+            "2": {
+              "name": "entity.name.section.pod"
+            }
+          }
+        },
+        {
+          "name": "markup.heading.3.pod",
+          "match": "^(=head3)\\s+(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.pod"
+            },
+            "2": {
+              "name": "entity.name.section.pod"
+            }
+          }
+        },
+        {
+          "name": "markup.heading.4.pod",
+          "match": "^(=head4)\\s+(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.pod"
+            },
+            "2": {
+              "name": "entity.name.section.pod"
+            }
+          }
+        },
+        {
+          "name": "keyword.control.pod",
+          "match": "^=(over|back|item)\\b.*$"
+        },
+        {
+          "name": "keyword.control.pod",
+          "match": "^=(pod|cut|begin|end|for|encoding)\\b.*$"
+        }
+      ]
+    },
+    "pod-inline": {
+      "patterns": [
+        {
+          "name": "markup.bold.pod",
+          "match": "B<([^>]+)>",
+          "captures": {
+            "1": {
+              "name": "markup.bold.pod"
+            }
+          }
+        },
+        {
+          "name": "markup.italic.pod",
+          "match": "I<([^>]+)>",
+          "captures": {
+            "1": {
+              "name": "markup.italic.pod"
+            }
+          }
+        },
+        {
+          "name": "markup.inline.raw.pod",
+          "match": "C<([^>]+)>",
+          "captures": {
+            "1": {
+              "name": "markup.inline.raw.string.pod"
+            }
+          }
+        },
+        {
+          "name": "markup.underline.link.pod",
+          "match": "L<([^>]+)>",
+          "captures": {
+            "1": {
+              "name": "string.other.link.pod"
+            }
+          }
+        },
+        {
+          "name": "markup.inline.raw.pod",
+          "match": "F<([^>]+)>",
+          "captures": {
+            "1": {
+              "name": "string.other.filename.pod"
+            }
+          }
+        },
+        {
+          "name": "constant.character.escape.pod",
+          "match": "E<([^>]+)>",
+          "captures": {
+            "1": {
+              "name": "constant.character.escape.pod"
+            }
+          }
+        },
+        {
+          "name": "markup.other.pod",
+          "match": "X<([^>]+)>",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.pod"
+            }
+          }
+        },
+        {
+          "name": "markup.other.pod",
+          "match": "S<([^>]+)>",
+          "captures": {
+            "1": {
+              "name": "string.other.pod"
+            }
+          }
+        }
+      ]
+    },
+    "pod-verbatim": {
+      "patterns": [
+        {
+          "name": "markup.raw.block.pod",
+          "match": "^[ \\t]+.*$"
+        }
+      ]
+    },
+    "perl-code": {
+      "patterns": [
+        {
+          "name": "source.perl",
+          "match": "^(?!=).*$"
+        }
+      ]
+    }
+  }
+}

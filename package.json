@@ -1,0 +1,109 @@
+{
+    "name": "plain-old-doc-preview",
+    "displayName": "Plain Old Documentation Previewer",
+    "description": "VS Code support for previewing Plain Old Documentation (POD) files",
+    "version": "1.0.0",
+    "publisher": "stefanadams",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/stefanadams/vscode-plain-old-doc"
+    },
+    "engines": {
+        "vscode": "^1.5.0"
+    },
+    "license": "MIT",
+    "categories": [
+        "Languages"
+    ],
+    "keywords": [
+        "perl",
+        "pod"
+    ],
+    "icon": "logo.png",
+    "galleryBanner": {
+        "color": "#ffffff",
+        "theme": "light"
+    },
+    "main": "./src/extension.js",
+    "activationEvents": [
+        "onCommand:mojo.previewPod",
+        "onCommand:mojo.previewPodSide",
+        "onLanguage:pod",
+        "onLanguage:perl"
+    ],
+    "contributes": {
+        "commands": [
+            {
+                "command": "mojo.previewPod",
+                "title": "Open POD Preview",
+                "category": "Mojo",
+                "icon": "$(open-preview)"
+            },
+            {
+                "command": "mojo.previewPodSide",
+                "title": "Open POD Preview to the Side",
+                "category": "Mojo",
+                "icon": "$(open-preview)"
+            }
+        ],
+        "menus": {
+            "editor/title": [
+                {
+                    "command": "mojo.previewPodSide",
+                    "when": "editorLangId == pod || editorLangId == perl",
+                    "group": "navigation"
+                }
+            ],
+            "editor/context": [
+                {
+                "command": "mojo.previewPod",
+                "when": "editorLangId == pod || editorLangId == perl",
+                "group": "navigation"
+                }
+            ],
+            "commandPalette": [
+                {
+                    "command": "mojo.previewPod",
+                    "when": "editorLangId == pod || editorLangId == perl"
+                },
+                {
+                    "command": "mojo.previewPodSide",
+                    "when": "editorLangId == pod || editorLangId == perl"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "mojo.previewPodSide",
+                "key": "ctrl+shift+v",
+                "mac": "cmd+shift+v",
+                "when": "editorLangId == pod || editorLangId == perl"
+            }
+        ],
+        "languages": [
+            {
+                "id": "pod",
+                "aliases": [
+                    "POD",
+                    "Plain Old Documentation",
+                    "Perl Documentation"
+                ],
+                "extensions": [
+                    ".pod",
+                    ".pm",
+                    ".pl"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "pod",
+                "scopeName": "text.html.pod",
+                "path": "./syntaxes/pod.json"
+            }
+        ]
+    },
+    "dependencies": {
+    }
+}
